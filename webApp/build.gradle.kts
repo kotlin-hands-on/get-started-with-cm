@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -12,7 +11,6 @@ kotlin {
         binaries.executable()
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
         binaries.executable()
@@ -25,7 +23,7 @@ kotlin {
             implementation(libs.compose.ui)
         }
         webMain.dependencies {
-            implementation(npm("@js-joda/timezone", "2.25.2"))
+            npm("@js-joda/timezone", "2.25.2")
         }
     }
 }
